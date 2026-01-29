@@ -86,7 +86,7 @@ export default function Banner() {
             <Container>
                 <HomeContainer>
                     <Iframe
-                        src={`https://www.youtube.com/embed/${movie.videos.results[0].key}?autoplay=1&controls=1&fs=0&loop=1&mute=0&playlist=${movie.videos.results[0].key}`}
+                        src={`https://www.youtube.com/embed/${movie.videos.results[0].key}?autoplay=1&controls=1&fs=1&loop=1&playlist=${movie.videos.results[0].key}`}
                         title="YouTube video player"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         allowFullScreen
