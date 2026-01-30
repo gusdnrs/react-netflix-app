@@ -31,7 +31,6 @@ export default function Banner() {
                 },
             });
             setMovie(movieDetail);
-            console.log(movieDetail);
 
         } catch (error) {
             // 2. 에러 처리
@@ -119,7 +118,7 @@ const Iframe = styled.iframe`
     width: 100%;
     height: 100%;
     z-index: -1;
-    opacity: 0.8;
+    opacity: 1;
     border: none;
     
     &::after {

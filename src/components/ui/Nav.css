@@ -3,7 +3,7 @@
     top: 0;
     width: 100%;
     box-sizing: border-box;
-    z-index: 1;
+    z-index: 1000;
     padding: 20px 40px;
     display: flex;
     justify-content: space-between;
@@ -23,4 +23,13 @@
 .nav__avatar {
     width: 30px;
     object-fit: contain;
+}
+
+.nav__input {
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: 1px solid #ffffff;
+    outline: none;
+    padding: 5px 10px;
+    border-radius: 5px;
 }
