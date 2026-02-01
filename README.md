@@ -1,16 +1,35 @@
-# React + Vite
+# Netflix Clone App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+TMDB API를 활용하여 넷플릭스의 UI와 기능을 모방한 영화/드라마 정보 애플리케이션입니다.
 
-Currently, two official plugins are available:
+## 📋 프로젝트 소개
+최신 영화, 인기 TV 프로그램, 장르별 영화 등을 탐색할 수 있는 넷플릭스 클론 사이트입니다. 실제 넷플릭스와 유사한 사용자 경험을 제공하기 위해 Swiper 슬라이더와 모달 상세 보기 기능을 구현했습니다.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ✨ 기능
+- **영화/TV 목록 조회**: TMDB API를 통해 실시간으로 데이터를 가져옵니다.
+- **카테고리별 분류**: Trending, Top Rated, Action, Comedy 등 다양한 카테고리별로 콘텐츠를 제공합니다.
+- **상세 정보 모달**: 콘텐츠 클릭 시 팝업(모달)을 통해 상세 정보(영화 설명, 평점 등)를 보여줍니다.
+- **슬라이더 UI**: Swiper 라이브러리를 사용하여 터치 및 드래그가 가능한 영화 포스터 슬라이더를 구현했습니다.
+- **검색 기능**: 원하는 영화를 검색할 수 있습니다.
+- **반응형 디자인**: 다양한 화면 크기에 맞춰 레이아웃이 최적화됩니다.
 
-## React Compiler
+## 🛠 기술 스택
+- **React**: 컴포넌트 기반 아키텍처
+- **Vite**: 초고속 개발 서버 및 번들링
+- **Axios**: HTTP 비동기 통신 (TMDB API 연동)
+- **Swiper**: 터치 슬라이더 UI 구현
+- **Styled Components / CSS**: (사용된 경우) 스타일링
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## ⚙️ 환경 설정
+이 프로젝트는 TMDB API 키가 필요합니다.
+`.env` 파일을 생성하고 다음 변수를 추가해주세요.
 
-## Expanding the ESLint configuration
+\`\`\`env
+VITE_MOVIE_DB_API_KEY=your_api_key_here
+\`\`\`
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🚀 실행 방법
+\`\`\`bash
+npm install
+npm run dev
+\`\`\`
