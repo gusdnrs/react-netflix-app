@@ -1,4 +1,6 @@
 import './movieModal.css';
+import { useOnClickOutside } from '../../hooks/useOnClickOutside';
+import { useRef } from 'react';
 
 export default function MovieModal({
     backdrop_path,
@@ -13,10 +15,15 @@ export default function MovieModal({
     const voteTruncate = (vote_average) => {
         return vote_average.toFixed(1);
     }
+    const ref = useRef();
+    // useOnClickOutside(ref, () => setModalOpen(false));
+    useOnClickOutside(ref, () => { setModalOpen(false) });
+
+
     return (
         <div className="presentation" role="presentation">
             <div className="wrapper-modal">
-                <div className="modal">
+                <div className="modal" ref={ref}>
                     <span
                         className="modal-close"
                         onClick={() => setModalOpen(false)}

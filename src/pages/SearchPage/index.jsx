@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import axios from '../../api/axios';
 import './SearchPage.css';
 import { useDebounce } from '../../hooks/useDebounce';
 
 export default function SearchPage() {
+    const navigate = useNavigate();
     /**
      * 검색 결과를 저장하는 상태
      */
@@ -18,10 +19,7 @@ export default function SearchPage() {
         return new URLSearchParams(useLocation().search);
     }
     let query = useQuery();
-    // const searchTerm = query.get('q');
-    // console.log('searchTerm :', searchTerm);
     const debouncedSearchTerm = useDebounce(query.get('q'), 500);
-    console.log('debouncedSearchTerm :', debouncedSearchTerm);
 
     /**
      * debouncedSearchTerm이 변경될 때마다 fetchSearchMovie 함수를 호출
@@ -59,7 +57,9 @@ export default function SearchPage() {
                         const movieImageUrl = "https://image.tmdb.org/t/p/w500/" + movie.backdrop_path;
                         return (
                             <div className="movie" key={movie.id}>
-                                <div className="movie__column-poster">
+                                <div
+                                    className="movie__column-poster"
+                                    onClick={() => navigate(`/${movie.id}`)}>
                                     <img
                                         className='movie__poster'
                                         src={movieImageUrl}

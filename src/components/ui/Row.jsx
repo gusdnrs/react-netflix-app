@@ -1,6 +1,13 @@
 import { useEffect, useState, useRef } from 'react';
 import axios from '../../api/axios';
 import MovieModal from '../movieModal/index';
+import { Navigation, Pagination, Scrollbar, A11y } from 'swiper/modules';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+import 'swiper/css/scrollbar';
+
 import './Row.css';
 
 export default function Row({ title, id, fetchUrl, isLargeRow }) {
@@ -39,37 +46,51 @@ export default function Row({ title, id, fetchUrl, isLargeRow }) {
     return (
         <section className='row'>
             <h2>{title}</h2>
-            <div className="slider">
-                <div className="slider__arrow-left">
-                    <span
-                        className="arrow"
-                        onClick={() => handleClick("left")}
-                    >{"<"}</span>
-                </div>
+            <Swiper
+                modules={[Navigation, Pagination, Scrollbar, A11y]}
+                navigation
+                pagination={{ clickable: true }}
+                scrollbar={{ draggable: true }}
+                loop={true}
+                breakpoints={{
+                    1378: {
+                        slidesPerView: 6,
+                        slidesPerGroup: 6,
+                    },
+                    998: {
+                        slidesPerView: 5,
+                        slidesPerGroup: 5,
+                    },
+                    625: {
+                        slidesPerView: 4,
+                        slidesPerGroup: 4,
+                    },
+                    0: {
+                        slidesPerView: 3,
+                        slidesPerGroup: 3,
+                    },
+                }}
+            >
                 <div
                     ref={rowRef}
                     id={id}
                     className="row__posters">
                     {movies.map((movie) => {
                         return (
-                            <img
-                                key={movie.id}
-                                className={"row__poster " + (isLargeRow ? "row__posterLarge" : "")}
-                                src={"https://image.tmdb.org/t/p/original/" + (isLargeRow ? movie.poster_path : movie.backdrop_path)}
-                                alt={movie.name}
-                                loading='lazy'
-                                onClick={() => handleMovieClick(movie)}
-                            />
+                            <SwiperSlide>
+                                <img
+                                    key={movie.id}
+                                    className={"row__poster " + (isLargeRow ? "row__posterLarge" : "")}
+                                    src={"https://image.tmdb.org/t/p/original/" + (isLargeRow ? movie.poster_path : movie.backdrop_path)}
+                                    alt={movie.name}
+                                    loading='lazy'
+                                    onClick={() => handleMovieClick(movie)}
+                                />
+                            </SwiperSlide>
                         );
                     })}
                 </div>
-                <div className="slider__arrow-right">
-                    <span
-                        className="arrow"
-                        onClick={() => handleClick("right")}
-                    >{">"}</span>
-                </div>
-            </div>
+            </Swiper>
             {
                 modalOpen ? <MovieModal {...movieSelected} setModalOpen={setModalOpen} /> : null
             }
