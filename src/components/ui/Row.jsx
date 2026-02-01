@@ -51,7 +51,7 @@ export default function Row({ title, id, fetchUrl, isLargeRow }) {
                 navigation
                 pagination={{ clickable: true }}
                 scrollbar={{ draggable: true }}
-                loop={true}
+                loop={movies.length >= 6}
                 breakpoints={{
                     1378: {
                         slidesPerView: 6,
