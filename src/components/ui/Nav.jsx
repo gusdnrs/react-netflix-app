@@ -34,7 +34,10 @@ export default function Nav() {
         src={logo}
         alt="Netflix logo"
         className="nav__logo"
-        onClick={() => window.location.reload()}
+        onClick={() => {
+          setSearchValue('');
+          navigate('/');
+        }}
       />
       <input
         type="text"

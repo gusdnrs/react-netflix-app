@@ -1,0 +1,71 @@
+.detail-page {
+    width: 100%;
+    min-height: 100vh;
+    background-color: #111;
+    color: white;
+    padding-top: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.detail-page__container {
+    max-width: 1000px;
+    width: 90%;
+    margin-bottom: 100px;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.detail-page__poster-img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.detail-page__content {
+    padding: 40px;
+}
+
+.detail-page__title {
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.detail-page__info {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 20px;
+    color: #46d369;
+}
+
+.detail-page__date {
+    color: #a3a3a3;
+}
+
+.detail-page__overview {
+    font-size: 20px;
+    line-height: 1.6;
+    color: #e5e5e5;
+    text-align: justify;
+    max-width: 800px;
+}
+
+@media screen and (max-width: 768px) {
+    .detail-page__title {
+        font-size: 28px;
+    }
+
+    .detail-page__overview {
+        font-size: 16px;
+    }
+
+    .detail-page__content {
+        padding: 20px;
+    }
+}
