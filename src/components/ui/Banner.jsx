@@ -3,10 +3,12 @@ import axios from '../../api/axios';
 import requests from '../../api/requests';
 import './Banner.css';
 import styled from 'styled-components';
+import MovieModal from '../movieModal/index';
 
 export default function Banner() {
     const [movie, setMovie] = useState([]);
     const [isClicked, setIsClicked] = useState(false);
+    const [modalOpen, setModalOpen] = useState(false);
 
     useEffect(() => {
         fetchData();
@@ -68,7 +70,10 @@ export default function Banner() {
                             className="banner__button play">
                             Play
                         </button>
-                        <button className="banner__button info">
+                        <button 
+                            className="banner__button info"
+                            onClick={() => setModalOpen(true)}
+                        >
                             More Information
                         </button>
                     </div>
@@ -78,6 +83,9 @@ export default function Banner() {
                     </h1>
                 </div>
                 <div className="banner--fadeBottom" />
+                {modalOpen && (
+                    <MovieModal {...movie} setModalOpen={setModalOpen} />
+                )}
             </header>
         );
     } else {
@@ -90,6 +98,7 @@ export default function Banner() {
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         allowFullScreen
                     />
+                    <CloseButton onClick={() => setIsClicked(false)}>X</CloseButton>
                 </HomeContainer>
             </Container>
         );
@@ -102,22 +111,24 @@ const Container = styled.div`
     width: 100%;
     height: 100vh;
     box-sizing: border-box;
-    z-index: 1;
+    z-index: 2000;
     display: flex;
     flex-flow: column nowrap;
     justify-content: center;
     align-items: center;
+    background: black;
 `;
 
 const HomeContainer = styled.div`
     width: 100%;
     height: 100%;
+    position: relative;
 `;
 
 const Iframe = styled.iframe`
     width: 100%;
     height: 100%;
-    z-index: -1;
+    z-index: 1;
     opacity: 1;
     border: none;
     
@@ -128,5 +139,24 @@ const Iframe = styled.iframe`
         left: 0;
         width: 100%;
         height: 100%;
+    }
+`;
+
+const CloseButton = styled.button`
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: 1px solid white;
+    padding: 10px 15px;
+    cursor: pointer;
+    z-index: 10;
+    font-size: 20px;
+    border-radius: 5px;
+    
+    &:hover {
+        background: white;
+        color: black;
     }
 `;
