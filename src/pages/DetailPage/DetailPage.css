@@ -56,7 +56,22 @@
     max-width: 800px;
 }
 
+.detail-page__no-image {
+    width: 100%;
+    height: 400px;
+    background-color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    color: #888;
+}
+
 @media screen and (max-width: 768px) {
+    .detail-page__no-image {
+        height: 200px;
+        font-size: 18px;
+    }
     .detail-page__title {
         font-size: 28px;
     }

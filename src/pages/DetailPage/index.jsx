@@ -6,6 +6,7 @@ import './DetailPage.css';
 export default function DetailPage() {
     const { movieId } = useParams();
     const [movie, setMovie] = useState({});
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         async function fetchData() {
@@ -14,29 +15,41 @@ export default function DetailPage() {
                     `/movie/${movieId}`
                 );
                 setMovie(request.data);
+                setLoading(false);
             } catch (error) {
                 console.error("영화 정보를 가져오는데 실패했습니다.", error);
+                setLoading(false);
             }
         }
         fetchData();
     }, [movieId])
 
-    if (!movie.backdrop_path) return <div className="detail-page">...loading</div>;
+    if (loading) return <div className="detail-page">...loading</div>;
+
+    const imageUrl = movie.backdrop_path 
+        ? `https://image.tmdb.org/t/p/original/${movie.backdrop_path}`
+        : null;
 
     return (
         <section className="detail-page">
             <div className="detail-page__container">
-                <img
-                    className='detail-page__poster-img'
-                    src={`https://image.tmformTo Original/${movie.backdrop_path}`}
-                    alt="poster"
-                />
+                {imageUrl ? (
+                    <img
+                        className='detail-page__poster-img'
+                        src={imageUrl}
+                        alt="poster"
+                    />
+                ) : (
+                    <div className="detail-page__no-image">
+                        <span>No Backdrop Image Available</span>
+                    </div>
+                )}
                 
                 <div className="detail-page__content">
                     <div className="detail-page__info">
-                        <span>평점 : {movie.vote_average?.toFixed(1)}</span>
+                        <span>평점 : {movie.vote_average?.toFixed(1) || "N/A"}</span>
                         <span className="detail-page__date">
-                            {movie.release_date || movie.first_air_date}
+                            {movie.release_date || movie.first_air_date || "날짜 정보 없음"}
                         </span>
                     </div>
 

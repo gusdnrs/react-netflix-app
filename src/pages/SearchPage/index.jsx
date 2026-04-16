@@ -39,7 +39,6 @@ export default function SearchPage() {
                 `/search/multi?include_adult=false&query=${debouncedSearchTerm}`
             )
             setSearchResults(request.data.results);
-            // console.log("searchResults :", searchResults);
         } catch (error) {
             console.log("데이터를 가져오지 못했습니다.", error);
         }
@@ -49,25 +48,35 @@ export default function SearchPage() {
      * 검색 결과를 렌더링
      */
     const renderSearchResults = () => {
-
         return searchResults.length > 0 ? (
             <section className="search-container">
                 {searchResults.map((movie) => {
-                    if (movie.backgrop_path !== null && movie.media_type !== 'person') {
-                        const movieImageUrl = "https://image.tmdb.org/t/p/w500/" + movie.backdrop_path;
+                    if (movie.media_type !== 'person') {
+                        const movieImageUrl = movie.backdrop_path 
+                            ? "https://image.tmdb.org/t/p/w500/" + movie.backdrop_path
+                            : null;
+                        
                         return (
                             <div className="movie" key={movie.id}>
                                 <div
                                     className="movie__column-poster"
                                     onClick={() => navigate(`/${movie.id}`)}>
-                                    <img
-                                        className='movie__poster'
-                                        src={movieImageUrl}
-                                        alt={movie.title} />
+                                    {movieImageUrl ? (
+                                        <img
+                                            className='movie__poster'
+                                            src={movieImageUrl}
+                                            alt={movie.title || movie.name} />
+                                    ) : (
+                                        <div className="movie__no-image">
+                                            <span>No Image</span>
+                                            <p>{movie.title || movie.name}</p>
+                                        </div>
+                                    )}
                                 </div>
                             </div>
                         )
                     }
+                    return null;
                 })}
             </section>
         ) : (
@@ -81,19 +90,3 @@ export default function SearchPage() {
 
     return renderSearchResults();
 }
-
-/**
- * 리액트 라우터 v6 이상에서는 이 과정을 더 줄여주는 useSearchParams라는 전용 Hook을 제공하여 사용
- */
-// import React from 'react'
-// import { useSearchParams } from 'react-router-dom'
-
-// export default function SearchPage() {
-//     const [searchParams] = useSearchParams();
-//     const searchTerm = searchParams.get('q');
-
-//     console.log('searchTerm :', searchTerm);
-//     return (
-//         <div>SearchPage</div>
-//     )
-// }
